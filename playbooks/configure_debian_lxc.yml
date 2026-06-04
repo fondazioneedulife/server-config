@@ -1,0 +1,15 @@
+# Minimal playbook to configure a Debian LXC in the lab environment
+# Applies base-linux and ssh-hardening roles
+
+- name: Configure Debian LXC in lab
+  hosts: lab
+  become: true
+  become_method: sudo
+
+  vars:
+    # Local override for lab environment
+    environment: lab
+
+  roles:
+    - base-linux
+    - ssh-hardening
