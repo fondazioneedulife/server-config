@@ -1,0 +1,35 @@
+---
+# SSH hardening parameters
+
+# SSH port
+ssh_port: 22
+
+# Permit root login
+ssh_permit_root_login: "no"
+
+# Password authentication
+ssh_password_authentication: "no"
+
+# Public key authentication
+ssh_pubkey_authentication: "yes"
+
+# Allow empty passwords
+ssh_permit_empty_passwords: "no"
+
+# Max authentication tries
+ssh_max_auth_tries: 3
+
+# Client alive interval (keepalive)
+ssh_client_alive_interval: 300
+
+# Client alive count max
+ssh_client_alive_count_max: 2
+
+# Banner
+ssh_banner_path: null
+
+# Allowed users (optional, empty means no restriction)
+ssh_allow_users: []
+
+# Allowed groups (optional, empty means no restriction)
+ssh_allow_groups: []

@@ -1,0 +1,7 @@
+---
+# ssh-hardening: handlers
+
+- name: restart ssh
+  ansible.builtin.systemd:
+    name: ssh
+    state: restarted

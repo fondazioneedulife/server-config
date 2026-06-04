@@ -1,0 +1,36 @@
+# /etc/ssh/sshd_config - Hardened configuration managed by Ansible
+# Do not edit manually - changes will be overwritten
+
+# Basic settings
+Port {{ ssh_port }}
+Protocol 2
+AddressFamily any
+ListenAddress 0.0.0.0
+
+# Authentication
+PermitRootLogin {{ ssh_permit_root_login }}
+PasswordAuthentication {{ ssh_password_authentication }}
+PubkeyAuthentication {{ ssh_pubkey_authentication }}
+PermitEmptyPasswords {{ ssh_permit_empty_passwords }}
+MaxAuthTries {{ ssh_max_auth_tries }}
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Security hardening
+X11Forwarding no
+PrintMotd no
+PrintLastLog yes
+TCPKeepAlive yes
+ClientAliveInterval {{ ssh_client_alive_interval }}
+ClientAliveCountMax {{ ssh_client_alive_count_max }}
+
+# Optional: Restrict users/groups
+{% if ssh_allow_users | length > 0 %}
+AllowUsers {{ ssh_allow_users | join(' ') }}
+{% endif %}
+
+{% if ssh_allow_groups | length > 0 %}
+AllowGroups {{ ssh_allow_groups | join(' ') }}
+{% endif %}
+
+# Subsystem
+Subsystem sftp /usr/lib/openssh/sftp-server
