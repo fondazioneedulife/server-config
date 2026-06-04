@@ -26,11 +26,13 @@ base_packages:
   - ca-certificates
 
 # Admin SSH public keys (list of authorized_keys)
-admin_ssh_public_keys:
-  - |
-    ssh-ed25519 AAAA... primo-admin@scuola.it
-  - |
-    ssh-rsa AAA... secondo-admin-sfigato@scuola.it
+# Each entry should have: name, key (full public key)
+admin_ssh_authorized_keys:
+  - name: <ADMIN_1_NAME>
+    key: "ssh-ed25519 AAAA... <ADMIN_1_EMAIL>"
+  - name: <ADMIN_2_NAME>
+    key: "ssh-rsa AAA... <ADMIN_2_EMAIL>"
+
 
 # SSH configuration defaults
 ssh_port: 22

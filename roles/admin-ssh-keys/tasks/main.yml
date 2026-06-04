@@ -1,0 +1,31 @@
+---
+# admin-ssh-keys: manage authorized SSH keys for admin access
+
+- name: Ensure target user .ssh directory exists
+  ansible.builtin.file:
+    path: "/home/{{ admin_ssh_target_user }}/.ssh"
+    state: directory
+    owner: "{{ admin_ssh_target_user }}"
+    group: "{{ admin_ssh_target_user }}"
+    mode: "0700"
+  when: admin_ssh_task_user != "root"
+
+- name: Ensure root .ssh directory exists
+  ansible.builtin.file:
+    path: "/root/.ssh"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  when: admin_ssh_target_user == "root"
+
+- name: Install authorized SSH keys for target user
+  ansible.posix.authorized_key:
+    user: "{{ admin_ssh_target_user }}"
+    state: present
+    key: "{{ item.key }}"
+    exclusive: false
+  loop: "{{ admin_ssh_authorized_keys }}"
+  loop_control:
+    label: "{{ item.name | default('unnamed-key') }}"
+  when: admin_ssh_authorized_keys | length > 0

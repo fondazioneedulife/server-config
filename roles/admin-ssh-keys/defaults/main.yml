@@ -1,0 +1,11 @@
+---
+# SSH target user (where authorized_keys will be written)
+admin_ssh_target_user: "{{ ansible_user }}"
+
+# List of authorized SSH keys for admin access
+# Each entry should have: name, key (full public key)
+admin_ssh_authorized_keys: []
+
+# Whether to make the key set exclusive (remove all other keys)
+# Default to false for safety in lab environment
+admin_ssh_manage_exclusive: false
