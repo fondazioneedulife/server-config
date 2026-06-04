@@ -19,6 +19,38 @@ Obiettivi operativi:
 - **Gestione**: Ansible (inventory INI, ruoli locali)
 - **Controllo versione**: Git, flusso con branch e merge request
 
+## Ansible e virtual environment
+
+Per questo progetto, **Ansible può essere installato a livello di sistema** con `apt`:
+
+```bash
+sudo apt install -y ansible ansible-core
+```
+
+Non è necessario creare un virtual environment.
+
+Tuttavia, **nel futuro** potresti preferire lavorare con Ansible in un virtual environment:
+- per isolare le dipendenze;
+- per avere un ambiente più controllato e riproducibile;
+- per usare collectioni Ansible più recenti.
+
+Se in futuro vorrai usare un venv:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install ansible ansible-core
+```
+
+In quel caso:
+- `.venv/` **non va committato** nel repository (è già in `.gitignore`);
+- si committa solo un eventuale `requirements.txt` con le dipendenze;
+- nel README si aggiunge una nota per attivare il venv prima di usare Ansible.
+
+Per ora, per semplicità, si usa Ansible a livello di sistema. La scelta del venv è lasciata al te stesso del futuro.
+
+
 ## Struttura del repository
 
 ```text
