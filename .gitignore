@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ansible
+ansible-vault.key
+*.vault
+.env
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+tmp_*
