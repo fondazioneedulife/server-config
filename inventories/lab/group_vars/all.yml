@@ -1,0 +1,48 @@
+---
+# Environment identification
+environment: lab
+site_code: <SITE_CODE>
+internal_domain: <INTERNAL_DOMAIN>
+
+# Timezone
+timezone: Europe/Rome
+
+# Remote user for Ansible
+ansible_remote_user: "{{ ansible_user }}"
+
+# Become / sudo configuration
+become: true
+become_method: sudo
+become_flags:
+
+# Base packages to install on all Debian systems
+base_packages:
+  - vim
+  - curl
+  - git
+  - sudo
+  - python3
+  - apt-transport-https
+  - ca-certificates
+
+# Admin SSH public keys (list of authorized_keys)
+admin_ssh_public_keys:
+  - |
+    ssh-ed25519 AAAA... primo-admin@scuola.it
+  - |
+    ssh-rsa AAA... secondo-admin-sfigato@scuola.it
+
+# SSH configuration defaults
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+
+# Host-specific 
+# Per le macchine gestibili solo da specifiche persone, creare il file di varibili per la singola macchina:
+
+### inventories/lab/host_vars/debian-lxc-lab-01.yml
+#admin_ssh_public_keys:
+#  - |
+#    ssh-ed25519 AAAA... persona1@scuola.it
+#  - |
+#    ssh-ed25519 AAAA... persona2@scuola.it
