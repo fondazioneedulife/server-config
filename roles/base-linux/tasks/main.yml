@@ -1,0 +1,43 @@
+---
+# base-linux: basic system configuration for Debian systems
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+
+- name: Set timezone
+  ansible.builtin.timezone:
+    name: "{{ timezone }}"
+
+- name: Ensure sudo package is installed
+  ansible.builtin.apt:
+    name: sudo
+    state: present
+
+- name: Ensure sudoers directory exists
+  ansible.builtin.file:
+    path: /etc/sudoers.d
+    state: directory
+    mode: '0750'
+
+- name: Configure sudoers for ansible user
+  ansible.builtin.copy:
+    content: "{{ ansible_remote_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    dest: /etc/sudoers.d/ansible-remote-user
+    mode: '0440'
+    validate: '/usr/sbin/visudo -cf %s'
+  when: ansible_remote_user is defined
+
+# Admin SSH keys will be handled by a dedicated role or base-linux
+# Placeholder for admin SSH key distribution
+- name: Ensure .ssh directory for root exists
+  ansible.builtin.file:
+    path: /root/.ssh
+    state: directory
+    mode: '0700'

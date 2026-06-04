@@ -1,0 +1,16 @@
+---
+# Base packages to install on all Debian systems
+base_packages:
+  - vim
+  - curl
+  - git
+  - sudo
+  - python3
+  - apt-transport-https
+  - ca-certificates
+
+# Timezone
+timezone: Europe/Rome
+
+# Remote user for Ansible
+ansible_remote_user: "{{ ansible_user }}"
