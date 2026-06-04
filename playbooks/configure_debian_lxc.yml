@@ -12,4 +12,5 @@
 
   roles:
     - base-linux
+    - admin-ssh-keys
     - ssh-hardening
