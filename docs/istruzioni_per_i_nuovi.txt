@@ -1,0 +1,283 @@
+Istruzioni
+
+
+1. Prerequisiti di sistema
+1.1 Sistema operativo
+
+    Preferibilmente Debian 12 o Ubuntu 22.04/24.04 (Linux).
+
+    Tutto il lavoro sistemistico si fa su Linux.
+
+1.2 Installare Git
+
+bash
+sudo apt update
+sudo apt install -y git
+
+Configura Git:
+
+bash
+git config --global user.name "Il Tuo Nome"
+git config --global user.email "tuo.nome@scuola.it"
+
+1.3 Installare Ansible
+
+Su Debian/Ubuntu:
+
+bash
+sudo apt install -y ansible ansible-core
+
+Verifica:
+
+bash
+ansible --version
+
+1.4 Installare altri strumenti utili
+
+bash
+sudo apt install -y vim curl sshpass tree
+
+2. Ottenere le credenziali e le chiavi
+
+Prima di clonare il repository, devi ottenere:
+
+    La chiave privata di Ansible (condivisa per il lab):
+
+        file: ~/.ssh/id_ed25519_ansible (o come indicato dal responsabile);
+
+        permessi: chmod 600 ~/.ssh/id_ed25519_ansible.
+
+    La tua chiave personale SSH (se non l'hai già):
+
+    bash
+    ssh-keygen -t ed25519 -C "tuo.nome@scuola.it" -f ~/.ssh/id_ed25519
+
+    La tua chiave pubblica da inviare al responsabile:
+
+    bash
+    cat ~/.ssh/id_ed25519.pub
+
+    La invierai al responsabile per essere aggiunta in admin_ssh_authorized_keys.
+
+    L'accesso al repository Git:
+
+        indirizzo del repo (locale o SSH);
+
+        credenziali per l'accesso (se necessario).
+
+3. Clonare il repository
+3.1 Clonare il repo
+
+Se il repo è accessibile via SSH:
+
+bash
+git clone ssh://git@<SERVER-GIT>/<PERCORSO>/infrastructure-school.git
+cd infrastructure-school
+
+Se è locale (es. su una chiavetta o named share):
+
+bash
+cp -r /percorso/condiviso/infrastructure-school ~
+cd ~/infrastructure-school
+
+3.2 Verificare la struttura
+
+bash
+tree -L 3
+
+4. Configurare la propria chiave SSH per Ansible
+4.1 Nome della chiave
+
+In inventories/lab/hosts.ini c'è:
+
+text
+debian-lxc-lab-01 ansible_host=<LAB_LXC_IP> ansible_user=<LAB_LXC_ADMIN_USER> ansible_ssh_private_key_file=~/.ssh/id_ed25519_ansible
+
+Assicurati che sulla tua macchina esista:
+
+bash
+ls -la ~/.ssh/id_ed25519_ansible
+
+Se non esiste, chiedi al responsabile la chiave.
+4.2 Permessi
+
+bash
+chmod 600 ~/.ssh/id_ed25519_ansible
+chmod 700 ~/.ssh
+
+5. Verificare la connettività Ansible
+5.1 Test ping
+
+bash
+ansible lab -i inventories/lab/hosts.ini -m ping
+
+Dovresti vedere:
+
+text
+debian-lxc-lab-01 | SUCCESS => {
+    "changed": false,
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "ping": "pong"
+}
+
+Se vedi richiesta di password, c'è un problema con la chiave SSH.
+5.2 Debug SSH
+
+Se non funziona:
+
+bash
+ssh -i ~/.ssh/id_ed25519_ansible <LAB_LXC_ADMIN_USER>@<LAB_LXC_IP>
+
+Se riesci a fare SSH manualmente, Ansible dovrebbe funzionare.
+6. Eseguire il playbook
+6.1 Verifica sintassi
+
+bash
+ansible-playbook playbooks/configure_debian_lxc.yml --syntax-check
+
+6.2 Dry-run (cosa cambierebbe)
+
+bash
+ansible-playbook playbooks/configure_debian_lxc.yml --check
+
+6.3 Esegui il playbook
+
+bash
+ansible-playbook playbooks/configure_debian_lxc.yml
+
+Questo playbook:
+
+    Configura il sistema base (base-linux);
+
+    Distribuisce le chiavi SSH admin (admin-ssh-keys);
+
+    Hardenizza SSH (ssh-hardening).
+
+6.4 Su un host specifico
+
+bash
+ansible-playbook -i inventories/lab/hosts.ini playbooks/configure_debian_lxc.yml --limit debian-lxc-lab-01
+
+7. Flusso di lavoro con Git
+7.1 Branch per il tuo lavoro
+
+Non lavorare su main:
+
+bash
+git checkout main
+git pull
+git checkout -b feature/tuo-nome/nome-obiettivo
+
+Esempio:
+
+bash
+git checkout -b feature/mario-rossi/debian-lxc-lab-02
+
+7.2 Modifiche
+
+    Modifica file (inventory, ruoli, playbook, ecc.);
+
+    Verifica sintassi Ansible;
+
+    Testa le modifiche in lab.
+
+7.3 Commit
+
+bash
+git add .
+git commit -m "Add descrizione chiara e concisa del cambiamento
+
+Corpo del messaggio:
+- cosa è stato fatto
+- perché è stato fatto
+- eventuale contesto"
+
+7.4 Push e merge request
+
+bash
+git push origin feature/tuo-nome/nome-obiettivo
+
+Poi apri una merge request sul branch main (dal server Git, GitLab, Gitea, ecc.).
+8. Aggiungere la propria chiave SSH come admin
+
+Se vuoi poter accedere manualmente via SSH ai server:
+
+    Genera la tua chiave (se non l'hai già):
+
+    bash
+    ssh-keygen -t ed25519 -C "tuo.nome@scuola.it" -f ~/.ssh/id_ed25519
+
+    Mostra la chiave pubblica:
+
+    bash
+    cat ~/.ssh/id_ed25519.pub
+
+    Inviala al responsabile del progetto.
+
+    Il responsabile la aggiungerà in:
+
+    text
+    # inventories/lab/group_vars/all.yml
+    admin_ssh_authorized_keys:
+      - name: Tuo Nome
+        key: "ssh-ed25519 AAAA... tuo.nome@scuola.it"
+
+    Dopo il merge su main, il responsabile (o tu sul tuo branch) esegue:
+
+    bash
+    ansible-playbook playbooks/configure_debian_lxc.yml
+
+    La tua chiave verrà inserita in authorized_keys sui server lab.
+
+9. Risoluzione problemi comuni
+9.1 Ansible chiede password
+
+    Verifica che la chiave privata esista:
+
+    bash
+    ls -la ~/.ssh/id_ed25519_ansible
+
+    Verifica i permessi:
+
+    bash
+    chmod 600 ~/.ssh/id_ed25519_ansible
+
+    Prova SSH manuale:
+
+    bash
+    ssh -i ~/.ssh/id_ed25519_ansible <LAB_LXC_ADMIN_USER>@<LAB_LXC_IP>
+
+9.2 Host non raggiungibile
+
+    Verifica IP e rete:
+
+    bash
+    ping <LAB_LXC_IP>
+
+    Controlla inventories/lab/hosts.ini.
+
+9.3 Playbook fallisce
+
+    Usa --start-at-task per riprendere da un task:
+
+    bash
+    ansible-playbook playbooks/configure_debian_lxc.yml --start-at-task="Nome task"
+
+    Usa --diff per vedere cosa cambia:
+
+    bash
+    ansible-playbook playbooks/configure_debian_lxc.yml --diff
+
+10. Prossimi passi dopo questa guida
+
+Una volta che tutto funziona:
+
+    Leggi README.md del progetto.
+
+    Studia i ruoli in roles/.
+
+    Prova a creare una nuova macchina lab e aggiungerla all'inventory.
+
+    Inizia a creare branch propri per modifiche e nuove configurazioni.

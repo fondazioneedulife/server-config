@@ -1,0 +1,29 @@
+Servizi base da installare:
+
+Stack di monitoraggio e logging
+
+    Prometheus per metriche (server, VM, LXC, servizi).
+    Grafana per dashboard unificate.
+    Loki per log centralizzati (alternativa leggera a ELK).
+    Promtail o Fluent Bit come agenti di raccolta log sui nodi.
+    Alertmanager per alert su email/Slack/altro.
+    Eventualmente Tempo o Jaeger solo se introduce tracciatura distribuita per servizi più complessi.
+    unattended-upgrades sui sistemi Debian per patch di sicurezza automatiche tra un run Ansible e l’altro. (magari uno snapshot prima della patch)
+    apt-cacher-ng per cache locale dei pacchetti.
+
+software per la gestione centralizzata delle patch e delle vulnerabilità
+analisi delle vulnerabilità
+whazuh
+
+
+i log sono tra i punti che peggiorano il rendimento e la durata dei dischi, per via degli accessi contuni e delle riscritture. Centralizzarli e renderli altrimenti volatili solo in memoria migliora molto la durata delle memorie secur digital.
+
+haha manca ancora tutta la parte di backup, e dei test di ripristino.
+
+E poi i server DNS, DHCP, NTP  e il Firewall.
+E la gestione delle identità con Authentick (o Keycloak), eventualmente con MFA
+
+Tutto questo senza aver neanche pensato di erogare un servizio utile. 
+(Kubernetes fatto bene raddoppia circa l'effort per preparare bene l'ambiente).
+
+
