@@ -28,10 +28,8 @@ base_packages:
 # Admin SSH public keys (list of authorized_keys)
 # Each entry should have: name, key (full public key)
 admin_ssh_authorized_keys:
-  - name: <ADMIN_1_NAME>
-    key: "ssh-ed25519 AAAA... <ADMIN_1_EMAIL>"
-  - name: <ADMIN_2_NAME>
-    key: "ssh-rsa AAA... <ADMIN_2_EMAIL>"
+  - name: Dania Lima
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFv+WikC/pjccJsCOxTmvBDuhZfKsaScKq8BUgrxbrgJ amisterdania.deoliveiralima@allievi.itsdigitalacademy.com"
 
 
 # SSH configuration defaults
